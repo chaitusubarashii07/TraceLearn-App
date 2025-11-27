@@ -1,0 +1,40 @@
+#:import SoundButton widgets.sound_button.SoundButton
+
+<LettersMenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 20
+
+        BackBar:
+
+        Label:
+            text: "Select Type"
+            font_size: '28sp'
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        SoundButton:
+            text: "Capital Letters"
+            font_size: '50sp'
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            custom_color: 0, 0.44, 0.92, 1
+            size_hint_y: 0.40
+            on_release:
+                app.root.get_screen("main").load_capital_letters()
+                app.root.get_screen("main").from_letters_menu = True
+                app.root.current = "main"
+
+        SoundButton:
+            text: "Small Letters"
+            font_size: '50sp'
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            custom_color: 0, 0.44, 0.92, 1
+            size_hint_y: 0.40
+            on_release:
+                app.root.get_screen("main").load_small_letters()
+                app.root.get_screen("main").from_letters_menu = True
+                app.root.current = "main"
+
+        

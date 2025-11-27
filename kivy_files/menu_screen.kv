@@ -1,0 +1,32 @@
+#:import SoundButton widgets.sound_button.SoundButton
+
+<MenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 20
+
+        Label:
+            text: "Let's Learn:"
+            font_size: '28sp'
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        SoundButton:
+            text: "Letters"
+            font_size: '65sp'
+            custom_color: 0, 0.44, 0.92, 1
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            size_hint_y: 0.25
+            on_release:
+                app.root.current = "letters"
+
+        SoundButton:
+            text: "Numbers"
+            font_size: '65sp'
+            custom_color: 1, 0.10, 0.63, 1
+            font_name: "fonts/ComicNeue-Bold.ttf"
+            size_hint_y: 0.25
+            on_press:
+                root.manager.current = "numbers"

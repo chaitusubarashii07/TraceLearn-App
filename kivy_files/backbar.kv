@@ -1,0 +1,25 @@
+#:import SoundButton widgets.sound_button.SoundButton
+
+<BackBar@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: '40dp'
+    padding: [10, 0]
+    spacing: 10
+
+    SoundButton:
+        text: u"Back"
+        size_hint_x: None
+        font_name: "fonts/ComicNeue-Bold.ttf"
+        width: '100dp'
+        on_release:
+            app.go_back()
+
+    Label:
+        text: "Score: " + str(app.score)
+        size_hint_x: 1
+        halign: 'right'
+        valign: 'middle'
+        text_size: self.size
+        font_size: '20sp'
+        font_name: "fonts/ComicNeue-Bold.ttf"

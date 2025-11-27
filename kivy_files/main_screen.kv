@@ -1,0 +1,69 @@
+#:import SoundButton widgets.sound_button.SoundButton
+
+<SoundButton>:
+    custom_color: 0.3, 0.3, 0.3, 1
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0.1  # subtle shadow
+        RoundedRectangle:
+            pos: self.x + 3, self.y - 3
+            size: self.size
+            radius: [25]
+
+        Color:
+            rgba: self.custom_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [25]
+
+
+<MainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 20
+        
+        BackBar:
+
+        FloatLayout:
+            size_hint_y: 0.8
+
+            Label:
+                id: letter_label
+                text: root.current_letter
+                font_size: root.dynamic_font_size
+                bold: True
+                color: 0.1, 0.1, 0.1, 1
+                size_hint: 1, 1
+                text_size: self.size
+                halign: 'center'
+                valign: 'middle'
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+            TracingArea:
+                id: tracing_canvas
+                size_hint: (1, 1)
+                pos_hint: {"x": 0, "y": 0}
+
+            Widget:
+                id: feedback_overlay
+                size_hint: (1, 1)
+                pos_hint: {"x": 0, "y": 0}
+                canvas.before:
+                    Color:
+                        rgba: root.feedback_color
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                opacity: 0
+
+        SoundButton:
+            text: "Check"
+            size_hint_y: 0.1
+            font_size: '24sp'
+            on_release: root.evaluate_tracing()
+            
